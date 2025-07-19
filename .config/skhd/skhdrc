@@ -1,0 +1,36 @@
+shift + alt - 1 : open -a "Slack" 
+shift + alt - 2 : open -a "Zed"
+shift + alt - 3 : open -a "Ghostty"
+shift + alt - 4 : open -a "Arc"
+shift + alt - 5 : open -a "Firefox"
+shift + alt - 6 : open -a "Safari"
+
+alt - h : yabai -m window --focus west
+alt - l : yabai -m window --focus east
+alt - c : yabai -m display --focus recent
+
+# swap window
+alt - h : yabai -m window --focus west
+alt - j : yabai -m window --focus south
+alt - k : yabai -m window --focus north
+alt - l : yabai -m window --focus east
+
+# toggle window zoom
+alt - f : yabai -m window --toggle zoom-fullscreen
+
+# float / unfloat window and center on screen
+alt - t : yabai -m window --toggle float --grid 5:5:1:1:3:3
+
+# change layout of desktop
+# ctrl + alt - a : yabai -m space --layout bsp
+# ctrl + alt - d : yabai -m space --layout float
+
+# restart yabai
+ctrl + alt + cmd - r : launchctl kickstart -k "gui/${UID}/homebrew.mxcl.yabai"
+ctrl + alt + cmd - o : node ~/Projects/Personal/philips-hue-experiments/commands/turn-on.js --all
+ctrl + alt + cmd - f : node ~/Projects/Personal/philips-hue-experiments/commands/turn-off.js --all
+
+ctrl + alt - q : yabai --stop-service
+ctrl + alt - s : yabai --start-service
+ctrl + alt - r : yabai --restart-service
+
