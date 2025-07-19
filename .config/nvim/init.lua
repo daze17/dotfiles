@@ -156,12 +156,6 @@ require("lazy").setup({
 
 	-- "gc" to comment visual regions/lines
 	{ "numToStr/Comment.nvim", opts = {} },
-	-- Here is a more advanced example where we pass configuration
-	-- options to `gitsigns.nvim`. This is equivalent to the following Lua:
-	--    require('gitsigns').setup({ ... })
-	--
-	-- See `:help gitsigns` to understand what the configuration keys do
-
 	-- NOTE: Plugins can also be configured to run Lua code when they are loaded.
 	--
 	-- This is often very useful to both group configuration, as well as handle
@@ -512,6 +506,9 @@ require("lazy").setup({
 	require("bilguun.plugins.conform"),
 	-- Autocompletion
 	require("bilguun.plugins.nvim-cmp"),
+	require("bilguun.plugins.twilight"),
+	require("bilguun.plugins.pathfinder"),
+	require("bilguun.plugins.smear-cursor"),
 	-- require("bilguun.plugins.toggle-term"),
 	-- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
 
