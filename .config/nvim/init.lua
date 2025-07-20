@@ -107,6 +107,9 @@ vim.keymap.set("n", "<C-l>", "<C-w><C-l>", { desc = "Move focus to the right win
 vim.keymap.set("n", "<C-j>", "<C-w><C-j>", { desc = "Move focus to the lower window" })
 vim.keymap.set("n", "<C-k>", "<C-w><C-k>", { desc = "Move focus to the upper window" })
 
+-- New tab
+vim.keymap.set("n", "<leader>tn", ":tabnew<CR>", { desc = "New tab" })
+--
 -- [[ Basic Autocommands ]]
 --  See `:help lua-guide-autocommands`
 
@@ -509,6 +512,7 @@ require("lazy").setup({
 	require("bilguun.plugins.twilight"),
 	require("bilguun.plugins.pathfinder"),
 	require("bilguun.plugins.smear-cursor"),
+	require("bilguun.plugins.bufferline"),
 	-- require("bilguun.plugins.toggle-term"),
 	-- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
 
