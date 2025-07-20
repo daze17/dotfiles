@@ -513,6 +513,7 @@ require("lazy").setup({
 	require("bilguun.plugins.pathfinder"),
 	require("bilguun.plugins.smear-cursor"),
 	require("bilguun.plugins.bufferline"),
+	require("bilguun.plugins.noice"),
 	-- require("bilguun.plugins.toggle-term"),
 	-- require 'kickstart.plugins.gitsigns', -- adds gitsigns recommend keymaps
 
