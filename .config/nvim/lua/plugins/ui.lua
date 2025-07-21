@@ -20,6 +20,27 @@
 return {
   -- { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
   {
+    "folke/snacks.nvim",
+    ---@type snacks.Config
+    opts = {
+      animate = {
+        -- ---@class snacks.animate.Config
+        -- ---@field easing? snacks.animate.easing|snacks.animate.easing.Fn
+        -- {
+        --   ---@type snacks.animate.Duration|number
+        --   duration = 20, -- ms per step
+        --   easing = "linear",
+        --   fps = 60, -- frames per second. Global setting for all animations
+        -- },
+      },
+      indent = {
+        -- your indent configuration comes here
+        -- or leave it empty to use the default settings
+        -- refer to the configuration section below
+      },
+    },
+  },
+  {
     "akinsho/bufferline.nvim",
     version = "*",
     event = "ColorScheme",
