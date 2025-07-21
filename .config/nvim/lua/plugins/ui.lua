@@ -18,56 +18,56 @@
 -- },
 --
 return {
-	{ "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
-	{
-		"akinsho/bufferline.nvim",
-		version = "*",
-		event = "ColorScheme",
-		dependencies = "nvim-tree/nvim-web-devicons",
-		opts = {
-			options = {
-				mode = "tabs",
-				show_buffer_close_icons = false,
-			},
-		},
-		-- config = function()
-		-- 	local highlights = require("rose-pine.plugins.bufferline")
-		-- 	require("bufferline").setup({ highlights = highlights })
-		-- end,
-	},
-	-- {
-	-- 	"catppuccin/nvim",
-	-- 	name = "catppuccin",
-	-- 	priority = 1000,
-	-- 	init = function()
-	-- 		vim.cmd.colorscheme("catppuccin-mocha")
-	-- 		vim.cmd.hi("Comment gui=none")
-	-- 	end,
-	-- },
-	-- lua/plugins/rose-pine.lua
-	--
-	{
-		"rose-pine/neovim",
-		name = "rose-pine",
-		opts = {
-			options = {
-				variant = "auto", -- auto, main, moon, or dawn
-				dark_variant = "main", -- main, moon, or dawn
-			},
-		},
-		config = function()
-			print(vim.o.background)
-			vim.cmd("colorscheme rose-pine")
-		end,
-	},
-	-- {
-	-- 	"nickkadutskyi/jb.nvim",
-	-- 	lazy = false,
-	-- 	priority = 1000,
-	-- 	opts = {},
-	-- 	config = function()
-	-- 		-- require("jb").setup({transparent = true})
-	-- 		vim.cmd("colorscheme jb")
-	-- 	end,
-	-- },
+  -- { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
+  {
+    "akinsho/bufferline.nvim",
+    version = "*",
+    event = "ColorScheme",
+    dependencies = "nvim-tree/nvim-web-devicons",
+    opts = {
+      options = {
+        mode = "tabs",
+        show_buffer_close_icons = false,
+      },
+    },
+    -- config = function()
+    -- 	local highlights = require("rose-pine.plugins.bufferline")
+    -- 	require("bufferline").setup({ highlights = highlights })
+    -- end,
+  },
+  -- {
+  -- 	"catppuccin/nvim",
+  -- 	name = "catppuccin",
+  -- 	priority = 1000,
+  -- 	init = function()
+  -- 		vim.cmd.colorscheme("catppuccin-mocha")
+  -- 		vim.cmd.hi("Comment gui=none")
+  -- 	end,
+  -- },
+  -- lua/plugins/rose-pine.lua
+  --
+  {
+    "rose-pine/neovim",
+    name = "rose-pine",
+    opts = {
+      options = {
+        variant = "auto", -- auto, main, moon, or dawn
+        dark_variant = "main", -- main, moon, or dawn
+      },
+    },
+    config = function()
+      print(vim.o.background)
+      vim.cmd("colorscheme rose-pine")
+    end,
+  },
+  -- {
+  -- 	"nickkadutskyi/jb.nvim",
+  -- 	lazy = false,
+  -- 	priority = 1000,
+  -- 	opts = {},
+  -- 	config = function()
+  -- 		-- require("jb").setup({transparent = true})
+  -- 		vim.cmd("colorscheme jb")
+  -- 	end,
+  -- },
 }
