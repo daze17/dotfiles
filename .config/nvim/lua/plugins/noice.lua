@@ -2,6 +2,7 @@
 return {
 	"folke/noice.nvim",
 	event = "VeryLazy",
+	-- TODO: not working it seems
 	opts = {
 		function(_, opts)
 			table.insert(opts.routes, {
@@ -19,9 +20,9 @@ return {
 		-- OPTIONAL:
 		--   `nvim-notify` is only needed, if you want to use the notification view.
 		--   If not available, we use `mini` as the fallback
-		{
-			"rcarriga/nvim-notify",
-			version = "v3.12.1", -- replace with a valid tag from the repo
-		},
+		-- {
+		-- 	"rcarriga/nvim-notify",
+		-- 	version = "v3.12.1", -- replace with a valid tag from the repo
+		-- },
 	},
 }

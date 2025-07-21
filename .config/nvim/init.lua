@@ -303,7 +303,23 @@ require("lazy").setup({
 		"nvim-treesitter/nvim-treesitter",
 		build = ":TSUpdate",
 		opts = {
-			ensure_installed = { "bash", "c", "html", "lua", "luadoc", "markdown", "vim", "vimdoc" },
+			-- ensure_installed = { "bash", "c", "html", "lua", "luadoc", "markdown", "vim", "vimdoc" },
+			ensure_installed = {
+				"bash",
+				"html",
+				"javascript",
+				"json",
+				"lua",
+				"markdown",
+				"markdown_inline",
+				"python",
+				"query",
+				"regex",
+				"tsx",
+				"typescript",
+				"vim",
+				"yaml",
+			},
 			-- Autoinstall languages that are not installed
 			auto_install = true,
 			highlight = {
@@ -367,7 +383,6 @@ require("lazy").setup({
 	require("plugins.twilight"),
 	require("plugins.pathfinder"),
 	require("plugins.smear-cursor"),
-	require("plugins.bufferline"),
 	require("plugins.noice"),
 	require("plugins.ui"),
 	-- require("bilguun.plugins.toggle-term"),
