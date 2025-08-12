@@ -1,6 +1,6 @@
 shift + alt - 1 : open -a "Slack" 
-shift + alt - 2 : open -a "Zed"
-shift + alt - 3 : open -a "Ghostty"
+shift + alt - 2 : open -a "Cursor"
+shift + alt - 3 : open -a "kitty"
 shift + alt - 4 : open -a "Arc"
 shift + alt - 5 : open -a "Firefox"
 shift + alt - 6 : open -a "Safari"
