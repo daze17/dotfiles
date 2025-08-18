@@ -1,0 +1,134 @@
+{
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "workbench.iconTheme": "material-icon-theme",
+    "workbench.editorAssociations": {
+        "*.db": "default"
+    },
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[javascript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[handlebars]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[dockercompose]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "typescript.updateImportsOnFileMove.enabled": "always",
+    "javascript.updateImportsOnFileMove.enabled": "always",
+    "window.restoreWindows": "none",
+    "[css]": {
+        "editor.defaultFormatter": "vscode.css-language-features"
+    },
+    "[javascriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "[prisma]": {
+        "editor.defaultFormatter": "Prisma.prisma"
+    },
+    "editor.unicodeHighlight.ambiguousCharacters": false,
+    "editor.unicodeHighlight.nonBasicASCII": false,
+    "[dart]": {
+        "editor.formatOnSave": true,
+        "editor.formatOnType": true,
+        "editor.rulers": [
+            80
+        ],
+        "editor.selectionHighlight": false,
+        "editor.suggestSelection": "first",
+        "editor.tabCompletion": "onlySnippets",
+        "editor.wordBasedSuggestions": "off"
+    },
+    "editor.formatOnSave": true,
+    "window.titleBarStyle": "custom",
+    "editor.minimap.enabled": false,
+    "material-icon-theme.saturation": 1,
+    "material-icon-theme.activeIconPack": "angular",
+    "material-icon-theme.folders.theme": "none",
+    "editor.fontFamily": "'Geist Mono', Monaco, 'Courier New', monospace",
+    "window.nativeTabs": true,
+    "editor.accessibilitySupport": "off",
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "vscode-neovim.neovimClean": true,
+    "window.zoomLevel": 0.7,
+    "accessibility.signals.lineHasError": {
+        "sound": "off"
+    },
+    "prisma.showPrismaDataPlatformNotification": false,
+    "window.autoDetectColorScheme": true,
+    "workbench.colorCustomizations": {
+        "terminal.background": "#00000000"
+    },
+    "window.systemColorTheme": "auto",
+    "diffEditor.ignoreTrimWhitespace": false,
+    "workbench.settings.applyToAllProfiles": [
+        "workbench.colorCustomizations"
+    ],
+    "workbench.preferredLightColorTheme": "GitHub Light Default",
+    "editor.lineNumbers": "relative",
+    "vim.highlightedyank.enable": true,
+    "vim.easymotion": true,
+    "vim.useSystemClipboard": true,
+    "vim.normalModeKeyBindings": [
+        {
+            "before": [
+                "]",
+                "c"
+            ],
+            "commands": [
+                "workbench.action.editor.nextChange"
+            ],
+            "silent": true,
+            "when": "editorTextFocus"
+        },
+        {
+            "before": [
+                "[",
+                "c"
+            ],
+            "commands": [
+                "workbench.action.editor.previousChange"
+            ],
+            "silent": true,
+            "when": "editorTextFocus"
+        },
+        {
+            "before": [
+                "]",
+                "d"
+            ],
+            "commands": [
+                "editor.action.marker.next"
+            ],
+            "silent": true
+        },
+        {
+            "before": [
+                "[",
+                "d"
+            ],
+            "commands": [
+                "editor.action.marker.prev"
+            ],
+            "silent": true
+        }
+    ],
+    "terminal.integrated.fontFamily": "Hack Nerd Font",
+    "workbench.preferredDarkColorTheme": "Default Dark Modern",
+}

@@ -1,0 +1,80 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run the `open default settings` command
+// from the command palette or from `Zed` application menu.
+{
+  // "features": {
+  //   "edit_prediction_provider": "zed"
+  // },
+  "show_completions_on_input": true,
+  "assistant": {
+    "default_model": {
+      "provider": "openai",
+      "model": "gpt-4o"
+    },
+    "version": "2"
+  },
+  "theme": {
+    "mode": "system",
+    "light": "One Light",
+    "dark": "JetBrains New Dark"
+  },
+  "ui_font_size": 16,
+  "buffer_font_family": "Zed Plex Mono",
+  "buffer_font_size": 15.0,
+  // vim
+  "relative_line_numbers": true,
+  "vim_mode": true,
+  // "current_line_highlight": "gutter"
+  "project_panel": {
+    // "dock": "right",
+    "folder_icons": true
+  },
+  "outline_panel": {
+    "git_status": true,
+    "button": true,
+    "bindings": {
+      "enter": "outline_panel::Open"
+    }
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": true,
+      "show_commit_summary": true
+    }
+  },
+  // "languages": {
+  //   "TypeScript": {
+  //     "code_actions_on_format": {
+  //       "source.organizeImports": true
+  //     }
+  //   },
+  //   "TSX": {
+  //     "code_actions_on_format": {
+  //       "source.organizeImports": true
+  //     }
+  //   }
+  // },
+  "file_scan_exclusions": [
+    "**/.git",
+    "**/.svn",
+    "**/.hg",
+    "**/CVS",
+    "**/.DS_Store",
+    "**/Thumbs.db",
+    "**/.classpath",
+    "**/.settings"
+  ],
+  "indent_guides": {
+    "enabled": true,
+    "line_width": 1,
+    "active_line_width": 1,
+    "coloring": "fixed",
+    "background_coloring": "disabled"
+  },
+  "format_on_save": "off"
+}

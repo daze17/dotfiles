@@ -1,0 +1,19 @@
+{"signed_in":false,"type":"Setting","setting":"theme","value":"One Dark","milliseconds_since_first_event":0}
+{"signed_in":false,"type":"Setting","setting":"keymap","value":"VSCode","milliseconds_since_first_event":0}
+{"signed_in":false,"type":"App","operation":"open","milliseconds_since_first_event":0}
+{"signed_in":false,"type":"Editor","operation":"open","file_extension":"tsx","vim_mode":true,"copilot_enabled":true,"copilot_enabled_for_language":true,"milliseconds_since_first_event":0}
+{"signed_in":false,"type":"Editor","operation":"open","file_extension":"ts","vim_mode":true,"copilot_enabled":true,"copilot_enabled_for_language":true,"milliseconds_since_first_event":14}
+{"signed_in":false,"type":"Editor","operation":"open","file_extension":"ts","vim_mode":true,"copilot_enabled":true,"copilot_enabled_for_language":true,"milliseconds_since_first_event":14}
+{"signed_in":true,"type":"Editor","operation":"open","file_extension":"ts","vim_mode":true,"copilot_enabled":true,"copilot_enabled_for_language":true,"milliseconds_since_first_event":65141}
+{"signed_in":true,"type":"Memory","memory_in_bytes":98516992,"virtual_memory_in_bytes":439318872064,"milliseconds_since_first_event":239844}
+{"signed_in":true,"type":"Cpu","usage_as_percentage":3.6297615,"core_count":8,"milliseconds_since_first_event":239844}
+{"signed_in":true,"type":"Memory","memory_in_bytes":100712448,"virtual_memory_in_bytes":422138019840,"milliseconds_since_first_event":0}
+{"signed_in":true,"type":"Cpu","usage_as_percentage":0.17542037,"core_count":8,"milliseconds_since_first_event":0}
+{"signed_in":true,"type":"Action","source":"command palette","action":"zed: open default settings","milliseconds_since_first_event":77964}
+{"signed_in":true,"type":"Editor","operation":"open","file_extension":null,"vim_mode":true,"copilot_enabled":true,"copilot_enabled_for_language":true,"milliseconds_since_first_event":77977}
+{"signed_in":true,"type":"Memory","memory_in_bytes":75546624,"virtual_memory_in_bytes":422138134528,"milliseconds_since_first_event":240004}
+{"signed_in":true,"type":"Cpu","usage_as_percentage":0.8337847,"core_count":8,"milliseconds_since_first_event":240004}
+{"signed_in":true,"type":"Memory","memory_in_bytes":89030656,"virtual_memory_in_bytes":422139330560,"milliseconds_since_first_event":0}
+{"signed_in":true,"type":"Cpu","usage_as_percentage":0.48025185,"core_count":8,"milliseconds_since_first_event":0}
+{"signed_in":true,"type":"Memory","memory_in_bytes":90996736,"virtual_memory_in_bytes":422148472832,"milliseconds_since_first_event":240010}
+{"signed_in":true,"type":"Cpu","usage_as_percentage":0.39850304,"core_count":8,"milliseconds_since_first_event":240010}
