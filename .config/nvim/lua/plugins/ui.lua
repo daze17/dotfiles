@@ -22,34 +22,34 @@ return {
       },
     },
   },
-  {
-    "akinsho/bufferline.nvim",
-    version = "*",
-    event = "ColorScheme",
-    dependencies = "nvim-tree/nvim-web-devicons",
-    opts = {
-      options = {
-        mode = "tabs",
-        show_buffer_close_icons = false,
-      },
-    },
-    -- config = function()
-    --   local highlights = require("rose-pine.plugins.bufferline")
-    --   require("bufferline").setup({
-    --     -- mode = "tabs",
-    --     -- show_buffer_close_icons = false,
-    --     highlights = highlights,
-    --   })
-    -- end,
-  },
   -- {
-  -- 	"catppuccin/nvim",
-  -- 	name = "catppuccin",
-  -- 	priority = 1000,
-  -- 	init = function()
-  -- 		vim.cmd.colorscheme("catppuccin-mocha")
-  -- 		vim.cmd.hi("Comment gui=none")
-  -- 	end,
+  --   "akinsho/bufferline.nvim",
+  --   version = "*",
+  --   event = "ColorScheme",
+  --   dependencies = "nvim-tree/nvim-web-devicons",
+  --   opts = {
+  --     options = {
+  --       mode = "tabs",
+  --       show_buffer_close_icons = false,
+  --     },
+  --   },
+  --   -- config = function()
+  --   --   local highlights = require("rose-pine.plugins.bufferline")
+  --   --   require("bufferline").setup({
+  --   --     -- mode = "tabs",
+  --   --     -- show_buffer_close_icons = false,
+  --   --     highlights = highlights,
+  --   --   })
+  --   -- end,
+  -- },
+  -- {
+  --   "catppuccin/nvim",
+  --   name = "catppuccin",
+  --   priority = 1000,
+  --   init = function()
+  --     vim.cmd.colorscheme("catppuccin-mocha")
+  --     vim.cmd.hi("Comment gui=none")
+  --   end,
   -- },
   -- lua/plugins/rose-pine.lua
   --
@@ -58,8 +58,11 @@ return {
     name = "rose-pine",
     config = function()
       require("rose-pine").setup({
-        variant = "moon", -- auto, main, moon, or dawn
-        dark_variant = "moon", -- main, moon, or dawn
+        -- variant = "moon", -- auto, main, moon, or dawn
+        -- dark_variant = "moon", -- main, moon, or dawn
+
+        variant = "dawn", -- auto, main, moon, or dawn
+        dark_variant = "dawn", -- main, moon, or dawn
         dim_inactive_windows = false,
         extend_background_behind_borders = true,
 
@@ -115,8 +118,8 @@ return {
 
       -- vim.cmd("colorscheme rose-pine")
       -- vim.cmd("colorscheme rose-pine-main")
-      vim.cmd("colorscheme rose-pine")
-      -- vim.cmd("colorscheme rose-pine-dawn")
+      -- vim.cmd("colorscheme rose-pine")
+      vim.cmd("colorscheme rose-pine-dawn")
     end,
   },
 
