@@ -1,4 +1,5 @@
---
+-- UI and theme plugins
+
 return {
   -- { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
   {
@@ -146,12 +147,29 @@ return {
   --   },
   -- },
   -- zen mode?
+  -- Zen mode dimming
   {
     "folke/twilight.nvim",
+    opts = {},
+  },
+
+  -- Enhanced UI notifications
+  {
+    "folke/noice.nvim",
+    event = "VeryLazy",
     opts = {
-      -- your configuration comes here
-      -- or leave it empty to use the default settings
-      -- refer to the configuration section below
+      function(_, opts)
+        table.insert(opts.routes, {
+          filter = {
+            event = "notify",
+            find = "No information available",
+          },
+          opts = { skip = true },
+        })
+      end,
+    },
+    dependencies = {
+      "MunifTanjim/nui.nvim",
     },
   },
   {
