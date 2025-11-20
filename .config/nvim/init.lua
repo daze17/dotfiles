@@ -209,7 +209,7 @@ require("lazy").setup({
       local ensure_installed = vim.tbl_keys(servers or {})
       vim.list_extend(ensure_installed, {
         "stylua", -- Used to format Lua code
-        -- TODO: add more LSP servers
+        "prettierd", -- Fast formatter for TypeScript, JavaScript, etc.
       })
       require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
@@ -293,6 +293,7 @@ require("lazy").setup({
   -- require('kickstart.plugins.nvim-autopairs').setup {
   --   disable_filetype = { 'TelescopePrompt', 'vim' },
   -- },
+  require("plugins.lsp"),
   require("plugins.common"),
   require("plugins.lint"),
   require("plugins.nvim-autopairs"),
