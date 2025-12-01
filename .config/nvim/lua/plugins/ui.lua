@@ -59,11 +59,9 @@ return {
     name = "rose-pine",
     config = function()
       require("rose-pine").setup({
-        variant = "moon", -- auto, main, moon, or dawn
-        dark_variant = "moon", -- main, moon, or dawn
+        variant = "auto", -- auto will follow system preference
+        dark_variant = "moon", -- main, moon, or dawn (used when system is in dark mode)
 
-        -- variant = "dawn", -- auto, main, moon, or dawn
-        -- dark_variant = "dawn", -- main, moon, or dawn
         dim_inactive_windows = false,
         extend_background_behind_borders = true,
 
@@ -118,9 +116,6 @@ return {
       })
 
       vim.cmd("colorscheme rose-pine")
-      -- vim.cmd("colorscheme rose-pine-main")
-      -- vim.cmd("colorscheme rose-pine")
-      -- vim.cmd("colorscheme rose-pine-dawn")
     end,
   },
 
