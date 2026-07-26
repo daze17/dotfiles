@@ -1,0 +1,15 @@
+{
+    "window.commandCenter": true,
+    "window.zoomLevel": 1,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "[typescript]": {
+        "editor.defaultFormatter": "vscode.typescript-language-features"
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "workbench.preferredLightColorTheme": "GitHub Light Default",
+    "editor.lineNumbers": "relative",
+    "vscode-neovim.neovimInitVimPaths.darwin": "~/.config/vscode/nvim/init.lua"
+}
