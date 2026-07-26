@@ -3,7 +3,7 @@ shift + alt - 2 : open -a "Zed"
 shift + alt - 3 : open -a "kitty"
 shift + alt - 4 : open -a "Arc"
 shift + alt - 5 : open -a "Firefox"
-shift + alt - 6 : open -a "Safari"
+shift + alt - 6 : open -a "Chrome"
 
 alt - h : yabai -m window --focus west
 alt - l : yabai -m window --focus east
