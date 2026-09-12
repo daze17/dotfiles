@@ -1,0 +1,27 @@
+# A local ignore file REPLACES stow's built-in default list, so the defaults
+# are repeated here verbatim. Without them, .git would be stowed to ~/.git.
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# ---- additions ----
+# Packages stowed separately with their own --target (see below).
+# Patterns starting with / are anchored to the root of this directory.
+#
+#   stow -d ~/dotfiles -t "$HOME/Library/Application Support/Cursor/User" cursor
+#
+^/cursor$
+^/\.stow-local-ignore$

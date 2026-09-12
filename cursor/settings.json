@@ -1,0 +1,68 @@
+{
+    "window.commandCenter": true,
+    "window.zoomLevel": 1,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true,
+    "[typescript]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+    },
+    "[typescriptreact]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+    },
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features",
+    },
+    "workbench.preferredLightColorTheme": "Atom One Light",
+    "workbench.preferredDarkColorTheme": "Cursor Dark",
+    "editor.lineNumbers": "relative",
+    // Match Zed's editor typography. Zed: Zed Plex Mono @ buffer_font_size 15,
+    // buffer_line_height "comfortable" (1.618). Zed Plex Mono is bundled inside
+    // Zed's binary, so IBM Plex Mono (what it's derived from) is the stand-in.
+    // fontSize is pre-divided by window.zoomLevel: 12.5 * 1.2 = 15px.
+    "editor.fontFamily": "'IBM Plex Mono', Menlo, Monaco, monospace",
+    "editor.fontSize": 12.5,
+    "editor.lineHeight": 1.618,
+    "vscode-neovim.neovimInitVimPaths.darwin": "~/.config/vscode/nvim/init.lua",
+    "eslint.codeActionsOnSave.rules": null,
+    "eslint.format.enable": true,
+    "update.releaseTrack": "stable",
+    "extensions.experimental.affinity": {
+        "asvetliakov.vscode-neovim": 1
+    },
+    "kotlin.languageServer.enabled": false,
+    "kotlin.debugAdapter.enabled": false,
+    "gitlens.mode.active": "zen",
+    "dart.debugExternalPackageLibraries": true,
+    "dart.debugSdkLibraries": true,
+    "git.blame.editorDecoration.enabled": true,
+    "gitlens.currentLine.enabled": false,
+    "window.autoDetectColorScheme": true,
+    "jupyter.interactiveWindow.creationMode": "perFile",
+    "workbench.colorTheme": "Atom One Light",
+    "workbench.statusBar.visible": false,
+    "js/ts.tsserver.maxMemory": 8192,
+    "files.watcherExclude": {
+        "**/node_modules/**": true,
+        "**/.next/**": true,
+        "**/.turbo/**": true,
+        "**/dist/**": true,
+        "**/build/**": true,
+        "**/coverage/**": true
+    },
+    // --- Zed-like uncommitted-changes review (bound to cmd+" in keybindings.json) ---
+    "multiDiffEditor.experimental.enabled": true,
+    "diffEditor.renderGutterMenu": true,
+    "diffEditor.hideUnchangedRegions.enabled": true,
+    "diffEditor.hideUnchangedRegions.contextLineCount": 3,
+    "diffEditor.hideUnchangedRegions.minimumLineCount": 3,
+    "diffEditor.hideUnchangedRegions.revealLineCount": 20,
+    "scm.diffDecorations": "all",
+    "scm.defaultViewMode": "tree",
+    "search.exclude": {
+        "**/node_modules": true,
+        "**/.next": true,
+        "**/.turbo": true,
+        "**/dist": true,
+        "**/build": true
+    }
+}

@@ -1,0 +1,46 @@
+// Place your key bindings in this file to override the defaults
+[
+    {
+        "key": "cmd+i",
+        "command": "composerMode.agent"
+    },
+    {
+        "key": "alt+cmd+s",
+        "command": "workbench.action.toggleUnifiedSidebarFromKeyboard",
+        "when": "!isAuxiliaryWindowFocusedContext"
+    },
+    {
+        "key": "cmd+1",
+        "command": "workbench.action.focusFirstEditorGroup"
+    },
+    {
+        "key": "cmd+2",
+        "command": "workbench.action.focusSecondEditorGroup"
+    },
+    {
+        "key": "cmd+3",
+        "command": "workbench.action.focusThirdEditorGroup"
+    },
+    // cmd+" — changed lines in the current file only: one diff tab, working tree vs HEAD
+    {
+        "key": "shift+cmd+'",
+        "command": "git.openChange"
+    },
+    // Zed-style "Uncommitted Changes": multi-file diff in the editor + commit box in the SCM view
+    {
+        "key": "cmd+'",
+        "command": "runCommands",
+        "args": {
+            "commands": [
+                "workbench.view.scm",
+                "git.viewChanges"
+            ]
+        }
+    },
+    // Zed's "stage hunk" (cmd-y) inside the diff view
+    {
+        "key": "cmd+y",
+        "command": "git.diff.stageHunk",
+        "when": "isInDiffEditor"
+    }
+]
