@@ -2,6 +2,10 @@
 
 return {
   "nvim-treesitter/nvim-treesitter",
+  -- NOTE: pinned to `master`. Upstream made `main` the default branch, and that
+  -- rewrite removes `nvim-treesitter.configs` (used below), so an unpinned
+  -- update breaks startup with "module 'nvim-treesitter.configs' not found".
+  branch = "master",
   build = ":TSUpdate",
   opts = {
     ensure_installed = {

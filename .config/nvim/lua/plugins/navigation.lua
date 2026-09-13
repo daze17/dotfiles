@@ -92,13 +92,38 @@ return {
       "MunifTanjim/nui.nvim",
     },
     cmd = "Neotree",
+    opts = {
+      -- Don't leave a bare tree behind as the only window
+      close_if_last_window = true,
+      window = {
+        position = "right",
+        width = 50,
+      },
+      filesystem = {
+        -- Keep the tree in sync with the buffer you're editing
+        follow_current_file = { enabled = true, leave_dirs_open = false },
+        use_libuv_file_watcher = true,
+        -- The <leader>e / <leader>E keys below decide the root explicitly
+        bind_to_cwd = false,
+      },
+    },
     keys = {
       {
-        "<Leader>e",
+        "<leader>e",
         function()
-          require("neo-tree.command").execute({ source = "open" })
+          require("neo-tree.command").execute({
+            toggle = true,
+            dir = vim.fs.root(0, { ".git" }) or vim.uv.cwd(),
+          })
         end,
-        desc = "Toggle Neo-tree",
+        desc = "Explorer (root dir)",
+      },
+      {
+        "<leader>E",
+        function()
+          require("neo-tree.command").execute({ toggle = true, dir = vim.uv.cwd() })
+        end,
+        desc = "Explorer (cwd)",
       },
       -- Keep the old keymap from config/keymap.lua for compatibility
       { "<leader>pe", "<Cmd>Neotree toggle<CR>", desc = "Toggle Neo-tree" },

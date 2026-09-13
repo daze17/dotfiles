@@ -11,7 +11,9 @@ vim.g.have_nerd_font = true
 
 -- Make line numbers default
 vim.opt.number = true
-vim.wo.relativenumber = true
+-- ornicar runs absolute line numbers. NOTE: this disagrees with your Zed
+-- config (relative_line_numbers: true) -- <leader>uL toggles it at runtime.
+vim.wo.relativenumber = false
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.opt.mouse = "a"
@@ -48,6 +50,18 @@ vim.opt.timeoutlen = 300
 vim.opt.splitright = true
 vim.opt.splitbelow = true
 
+-- Don't let the main splits jump when a sidebar opens
+vim.opt.splitkeep = "screen"
+
+-- Allow going past end-of-line in visual block mode
+vim.opt.virtualedit = "block"
+
+-- Use git instead of swap/backup files. Also stops the stale-swapfile
+-- "found a swap file" prompts after a crash.
+vim.opt.backup = false
+vim.opt.writebackup = false
+vim.opt.swapfile = false
+
 -- Sets how neovim will display certain whitespace characters in the editor.
 --  See `:help 'list'` and `:help 'listchars'`
 vim.opt.list = true
@@ -60,12 +74,15 @@ vim.opt.inccommand = "split"
 vim.opt.cursorline = true
 
 -- Minimal number of screen lines to keep above and below the cursor.
-vim.opt.scrolloff = 10
+vim.opt.scrolloff = 9
 
 -- Set highlight on search, but clear on pressing <Esc> in normal mode
 vim.opt.hlsearch = true
 
 -- Set fold level start (for nvim-ufo)
 vim.opt.foldlevelstart = 99
+
+-- ornicar runs snacks with animations off
+vim.g.snacks_animate = false
 
 -- vim: ts=2 sts=2 sw=2 et

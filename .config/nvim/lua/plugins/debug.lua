@@ -40,8 +40,10 @@ return {
       -- You'll need to check that you have the required things installed
       -- online, please don't ask me how to install them :)
       ensure_installed = {
-        -- Update this to ensure that you have the debuggers for the langs you want
-        'delve',
+        -- Update this to ensure that you have the debuggers for the langs you want.
+        -- NOTE: 'delve' was removed -- it's the Go debugger and needs a Go
+        -- toolchain, which isn't installed, so Mason retried (and failed) the
+        -- install on every single launch.
       },
     }
 

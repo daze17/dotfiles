@@ -5,7 +5,9 @@
 vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
 
 -- Diagnostic keymaps
-vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, { desc = "Show diagnostic [E]rror messages" })
+-- NOTE: <leader>e is the Neo-tree toggle (see lua/plugins/navigation.lua), so
+-- line diagnostics live on <leader>cd instead.
+vim.keymap.set("n", "<leader>cd", vim.diagnostic.open_float, { desc = "Line [D]iagnostics" })
 vim.keymap.set("n", "<leader>q", vim.diagnostic.setloclist, { desc = "Open diagnostic [Q]uickfix list" })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier

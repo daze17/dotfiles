@@ -4,54 +4,156 @@ return {
   -- { "lukas-reineke/indent-blankline.nvim", main = "ibl", opts = {} },
   {
     "folke/snacks.nvim",
+    priority = 1000,
+    -- NOTE: must stay eager. Adding `keys` below would otherwise make lazy.nvim
+    -- defer the whole plugin, and bigfile/quickfile/indent/animate need to be
+    -- set up at startup to do anything.
+    lazy = false,
     ---@type snacks.Config
     opts = {
-      animate = {
-        -- ---@class snacks.animate.Config
-        -- ---@field easing? snacks.animate.easing|snacks.animate.easing.Fn
-        -- {
-        --   ---@type snacks.animate.Duration|number
-        --   duration = 20, -- ms per step
-        --   easing = "linear",
-        --   fps = 60, -- frames per second. Global setting for all animations
-        -- },
-      },
-      indent = {
-        -- your indent configuration comes here
-        -- or leave it empty to use the default settings
-        -- refer to the configuration section below
+      animate = {},
+      indent = {},
+      -- Skip treesitter/LSP/syntax on very large files
+      bigfile = { enabled = true },
+      -- Render a file before plugins load when opening straight from the shell
+      quickfile = { enabled = true },
+      picker = {
+        enabled = true,
+        -- keep telescope-ui-select as the `vim.ui.select` handler
+        ui_select = false,
       },
     },
+    -- stylua: ignore
+    keys = {
+      { "<leader>uu", function() Snacks.picker.undo() end, desc = "Undo history" },
+      { "<leader>gB", function() Snacks.gitbrowse({ what = "file" }) end, mode = { "n", "x" }, desc = "Git browse (open)" },
+      { "<leader>gY", function()
+        Snacks.gitbrowse({
+          what = "permalink",
+          notify = false,
+          open = function(url) vim.fn.setreg("+", url) end,
+        })
+      end, mode = { "n", "x" }, desc = "Git browse (copy permalink)" },
+    },
+    init = function()
+      vim.api.nvim_create_autocmd("User", {
+        pattern = "VeryLazy",
+        group = vim.api.nvim_create_augroup("snacks-toggles", { clear = true }),
+        callback = function()
+          -- stylua: ignore start
+          Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
+          Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")
+          Snacks.toggle.option("relativenumber", { name = "Relative Number" }):map("<leader>uL")
+          Snacks.toggle.option("background", { off = "light", on = "dark", name = "Dark Background" }):map("<leader>ub")
+          Snacks.toggle.option("conceallevel", { off = 0, on = vim.o.conceallevel > 0 and vim.o.conceallevel or 2 }):map("<leader>uc")
+          Snacks.toggle.line_number():map("<leader>ul")
+          Snacks.toggle.diagnostics():map("<leader>ud")
+          Snacks.toggle.treesitter():map("<leader>uT")
+          Snacks.toggle.inlay_hints():map("<leader>uh")
+          Snacks.toggle.indent():map("<leader>ui")
+          Snacks.toggle.animate():map("<leader>ua")
+          -- stylua: ignore end
+
+          Snacks.toggle({
+            name = "Format on Save",
+            get = function()
+              return not vim.g.disable_autoformat
+            end,
+            set = function(state)
+              vim.g.disable_autoformat = not state
+            end,
+          }):map("<leader>uf")
+
+          Snacks.toggle({
+            name = "Git Blame Line",
+            get = function()
+              return require("gitsigns.config").config.current_line_blame
+            end,
+            set = function(state)
+              require("gitsigns").toggle_current_line_blame(state)
+            end,
+          }):map("<leader>ug")
+        end,
+      })
+    end,
   },
-  -- {
-  --   "akinsho/bufferline.nvim",
-  --   version = "*",
-  --   event = "ColorScheme",
-  --   dependencies = "nvim-tree/nvim-web-devicons",
-  --   opts = {
-  --     options = {
-  --       mode = "tabs",
-  --       show_buffer_close_icons = false,
-  --     },
-  --   },
-  --   -- config = function()
-  --   --   local highlights = require("rose-pine.plugins.bufferline")
-  --   --   require("bufferline").setup({
-  --   --     -- mode = "tabs",
-  --   --     -- show_buffer_close_icons = false,
-  --   --     highlights = highlights,
-  --   --   })
-  --   -- end,
-  -- },
-  -- {
-  --   "catppuccin/nvim",
-  --   name = "catppuccin",
-  --   priority = 1000,
-  --   init = function()
-  --     vim.cmd.colorscheme("catppuccin-mocha")
-  --     vim.cmd.hi("Comment gui=none")
-  --   end,
-  -- },
+  {
+    "akinsho/bufferline.nvim",
+    version = "*",
+    event = "VeryLazy",
+    dependencies = { "nvim-tree/nvim-web-devicons", "rose-pine/neovim" },
+    opts = {
+      options = {
+        -- NOTE: leave this as the default "buffers". mode = "tabs" would show
+        -- vim tab pages, which is the thing we're deliberately not using.
+        show_buffer_close_icons = false,
+        diagnostics = "nvim_lsp",
+        -- Zed shows its tab bar even with one file open
+        always_show_bufferline = true,
+        -- Don't let the bar run underneath the Neo-tree sidebar
+        offsets = {
+          { filetype = "neo-tree", text = "Explorer", highlight = "Directory", text_align = "left" },
+        },
+      },
+    },
+    config = function(_, opts)
+      -- Theme the tabs with rose-pine's own bufferline palette so they stop
+      -- clashing with the colorscheme.
+      opts.highlights = require("rose-pine.plugins.bufferline")
+      require("bufferline").setup(opts)
+    end,
+    -- stylua: ignore
+    keys = {
+      -- Close the current "tab". Snacks.bufdelete removes the buffer while
+      -- keeping the window layout intact -- plain :bd closes the window too.
+      { "<leader>bd", function() Snacks.bufdelete() end, desc = "Close buffer" },
+      { "<leader>bo", function() Snacks.bufdelete.other() end, desc = "Close other buffers" },
+      { "<leader>bp", "<Cmd>BufferLinePick<CR>", desc = "Pick buffer" },
+      { "<leader>bP", "<Cmd>BufferLineTogglePin<CR>", desc = "Toggle pin" },
+      -- <C-tab> needs kitty's keyboard protocol; [b / ]b always work.
+      { "<C-tab>", "<Cmd>BufferLineCycleNext<CR>", desc = "Next buffer" },
+      { "<C-S-tab>", "<Cmd>BufferLineCyclePrev<CR>", desc = "Prev buffer" },
+      { "]b", "<Cmd>BufferLineCycleNext<CR>", desc = "Next buffer" },
+      { "[b", "<Cmd>BufferLineCyclePrev<CR>", desc = "Prev buffer" },
+      { "<leader>1", "<Cmd>BufferLineGoToBuffer 1<CR>", desc = "Buffer 1" },
+      { "<leader>2", "<Cmd>BufferLineGoToBuffer 2<CR>", desc = "Buffer 2" },
+      { "<leader>3", "<Cmd>BufferLineGoToBuffer 3<CR>", desc = "Buffer 3" },
+      { "<leader>4", "<Cmd>BufferLineGoToBuffer 4<CR>", desc = "Buffer 4" },
+      { "<leader>5", "<Cmd>BufferLineGoToBuffer 5<CR>", desc = "Buffer 5" },
+      { "<leader>6", "<Cmd>BufferLineGoToBuffer 6<CR>", desc = "Buffer 6" },
+      { "<leader>7", "<Cmd>BufferLineGoToBuffer 7<CR>", desc = "Buffer 7" },
+      { "<leader>8", "<Cmd>BufferLineGoToBuffer 8<CR>", desc = "Buffer 8" },
+      { "<leader>9", "<Cmd>BufferLineGoToBuffer 9<CR>", desc = "Buffer 9" },
+    },
+  },
+  {
+    "catppuccin/nvim",
+    name = "catppuccin",
+    priority = 1000,
+    -- Kept installed but inactive; rose-pine below is the active theme.
+    enabled = false,
+    lazy = false,
+    opts = {
+      term_colors = true,
+      -- NOTE: latte is a LIGHT theme. Because this is opaque, it paints over
+      -- kitty's background image; set both of these to true to let it show.
+      transparent_background = false,
+      float = { transparent = false },
+      integrations = {
+        neotree = true,
+        gitsigns = true,
+        treesitter = true,
+        which_key = true,
+        snacks = true,
+        mason = true,
+        noice = true,
+      },
+    },
+    config = function(_, opts)
+      require("catppuccin").setup(opts)
+      vim.cmd.colorscheme("catppuccin-latte")
+    end,
+  },
   -- lua/plugins/rose-pine.lua
   --
   {

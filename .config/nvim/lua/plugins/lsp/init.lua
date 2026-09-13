@@ -11,6 +11,25 @@ return {
     { "folke/neodev.nvim", opts = {} },
   },
   config = function()
+    -- How diagnostics are displayed.
+    -- NOTE: Neovim 0.11 ships with `virtual_text = false`, so without this
+    -- errors are only visible as gutter signs -- nothing inline in the buffer.
+    vim.diagnostic.config({
+      virtual_text = { source = "if_many", spacing = 2, prefix = "\u{25cf}" },
+      underline = true,
+      severity_sort = true,
+      update_in_insert = false,
+      float = { border = "rounded", source = "if_many" },
+      signs = vim.g.have_nerd_font and {
+        text = {
+          [vim.diagnostic.severity.ERROR] = "\u{f0159} ",
+          [vim.diagnostic.severity.WARN] = "\u{f002a} ",
+          [vim.diagnostic.severity.INFO] = "\u{f02fd} ",
+          [vim.diagnostic.severity.HINT] = "\u{f0336} ",
+        },
+      } or true,
+    })
+
     -- LSP keybindings when a language server attaches to a buffer
     vim.api.nvim_create_autocmd("LspAttach", {
       group = vim.api.nvim_create_augroup("kickstart-lsp-attach", { clear = true }),
@@ -128,9 +147,15 @@ return {
       -- Some languages (like typescript) have entire language plugins that can be useful:
       --    https://github.com/pmizio/typescript-tools.nvim
       --
-      -- But for many setups, the LSP (`tsserver`) will work just fine
-      -- tsserver = {},
-      --
+      -- NOTE: `tsserver` was renamed to `ts_ls` in nvim-lspconfig.
+      ts_ls = {
+        settings = {
+          typescript = {
+            preferences = { includePackageJsonAutoImports = "auto" },
+          },
+          completions = { completeFunctionCalls = true },
+        },
+      },
 
       lua_ls = {
         -- cmd = {...},
@@ -165,19 +190,17 @@ return {
     })
     require("mason-tool-installer").setup({ ensure_installed = ensure_installed })
 
+    -- NOTE: mason-lspconfig v2 dropped the `handlers` option, so servers are
+    -- configured with the native nvim 0.11 API instead. `automatic_enable`
+    -- then calls `vim.lsp.enable()` for every server Mason has installed.
+    vim.lsp.config("*", { capabilities = capabilities })
+    for server_name, server_opts in pairs(servers) do
+      vim.lsp.config(server_name, server_opts)
+    end
+
     require("mason-lspconfig").setup({
-      ensure_installed = ensure_installed,
-      automatic_installation = false,
-      handlers = {
-        function(server_name)
-          local server = servers[server_name] or {}
-          -- This handles overriding only values explicitly passed
-          -- by the server configuration above. Useful when disabling
-          -- certain features of an LSP (for example, turning off formatting for tsserver)
-          server.capabilities = vim.tbl_deep_extend("force", {}, capabilities, server.capabilities or {})
-          require("lspconfig")[server_name].setup(server)
-        end,
-      },
+      ensure_installed = vim.tbl_keys(servers),
+      automatic_enable = true,
     })
   end,
 }
