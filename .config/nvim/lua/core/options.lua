@@ -11,9 +11,10 @@ vim.g.have_nerd_font = true
 
 -- Make line numbers default
 vim.opt.number = true
--- ornicar runs absolute line numbers. NOTE: this disagrees with your Zed
--- config (relative_line_numbers: true) -- <leader>uL toggles it at runtime.
-vim.wo.relativenumber = false
+-- Relative numbers, matching the Zed config (relative_line_numbers: true).
+-- Paired with `number` above this gives a hybrid ruler: absolute on the cursor
+-- line, relative everywhere else. <leader>uL toggles it at runtime.
+vim.opt.relativenumber = true
 
 -- Enable mouse mode, can be useful for resizing splits for example!
 vim.opt.mouse = "a"

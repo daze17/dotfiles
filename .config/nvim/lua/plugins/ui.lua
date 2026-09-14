@@ -26,6 +26,7 @@ return {
     -- stylua: ignore
     keys = {
       { "<leader>uu", function() Snacks.picker.undo() end, desc = "Undo history" },
+      { "<leader>gs", function() Snacks.picker.git_status() end, desc = "Changed files (git status)" },
       { "<leader>gB", function() Snacks.gitbrowse({ what = "file" }) end, mode = { "n", "x" }, desc = "Git browse (open)" },
       { "<leader>gY", function()
         Snacks.gitbrowse({
