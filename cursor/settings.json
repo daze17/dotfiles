@@ -39,7 +39,6 @@
     "window.autoDetectColorScheme": true,
     "jupyter.interactiveWindow.creationMode": "perFile",
     "workbench.colorTheme": "Atom One Light",
-    "workbench.statusBar.visible": false,
     "js/ts.tsserver.maxMemory": 8192,
     "files.watcherExclude": {
         "**/node_modules/**": true,
@@ -64,5 +63,6 @@
         "**/.turbo": true,
         "**/dist": true,
         "**/build": true
-    }
+    },
+    "workbench.statusBar.visible": false
 }

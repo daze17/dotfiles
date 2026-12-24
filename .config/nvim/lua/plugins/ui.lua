@@ -65,6 +65,27 @@ return {
             end,
           }):map("<leader>uf")
 
+          -- Zed-style expanded hunks: deleted lines rendered inline as virtual
+          -- lines above the replacement, changed lines tinted, and intra-line
+          -- word differences picked out. Off by default -- collapsed hunks are
+          -- just the gutter bars, same as Zed.
+          --
+          -- NOTE: this has to be switched on at runtime. Passing
+          -- `show_deleted = true` to setup() is ignored with a "now deprecated"
+          -- warning; `toggle_deleted()` sets the same flag and still renders.
+          Snacks.toggle({
+            name = "Inline Git Diff",
+            get = function()
+              return require("gitsigns.config").config.linehl
+            end,
+            set = function(state)
+              local gs = require("gitsigns")
+              gs.toggle_linehl(state)
+              gs.toggle_word_diff(state)
+              gs.toggle_deleted(state)
+            end,
+          }):map("<leader>uD")
+
           Snacks.toggle({
             name = "Git Blame Line",
             get = function()
@@ -82,7 +103,7 @@ return {
     "akinsho/bufferline.nvim",
     version = "*",
     event = "VeryLazy",
-    dependencies = { "nvim-tree/nvim-web-devicons", "rose-pine/neovim" },
+    dependencies = { "nvim-tree/nvim-web-devicons", "catppuccin" },
     opts = {
       options = {
         -- NOTE: leave this as the default "buffers". mode = "tabs" would show
@@ -98,9 +119,13 @@ return {
       },
     },
     config = function(_, opts)
-      -- Theme the tabs with rose-pine's own bufferline palette so they stop
-      -- clashing with the colorscheme.
-      opts.highlights = require("rose-pine.plugins.bufferline")
+      -- Theme the tabs with catppuccin's own bufferline palette so they stop
+      -- clashing with the colorscheme. `get_theme()` hands back a *function*,
+      -- not a table -- bufferline re-invokes it on every ColorScheme, so the
+      -- tabs follow latte/mocha on their own. (rose-pine's equivalent is a
+      -- plain table baked at require time, which is why it used to freeze on
+      -- mocha-dark tabs over a light editor.)
+      opts.highlights = require("catppuccin.special.bufferline").get_theme()
       require("bufferline").setup(opts)
     end,
     -- stylua: ignore
@@ -131,13 +156,12 @@ return {
     "catppuccin/nvim",
     name = "catppuccin",
     priority = 1000,
-    -- Kept installed but inactive; rose-pine below is the active theme.
-    enabled = false,
     lazy = false,
     opts = {
       term_colors = true,
-      -- NOTE: latte is a LIGHT theme. Because this is opaque, it paints over
-      -- kitty's background image; set both of these to true to let it show.
+      -- NOTE: opaque, so it paints over kitty's background image. Set both of
+      -- these to true to let the image show through again -- at the cost of the
+      -- flat `#eff1f5` / `#1e1e2e` ground the theme is designed around.
       transparent_background = false,
       float = { transparent = false },
       integrations = {
@@ -152,7 +176,9 @@ return {
     },
     config = function(_, opts)
       require("catppuccin").setup(opts)
-      vim.cmd.colorscheme("catppuccin-latte")
+      -- Bare "catppuccin" (not "catppuccin-latte") picks the flavour from
+      -- `background`: latte when the terminal reports light, mocha when dark.
+      vim.cmd.colorscheme("catppuccin")
     end,
   },
   -- lua/plugins/rose-pine.lua
@@ -160,6 +186,8 @@ return {
   {
     "rose-pine/neovim",
     name = "rose-pine",
+    -- Kept installed but inactive; catppuccin above is the active theme.
+    enabled = false,
     config = function()
       require("rose-pine").setup({
         variant = "auto", -- auto will follow system preference

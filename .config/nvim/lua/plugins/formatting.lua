@@ -1,5 +1,9 @@
 -- Code formatting with conform.nvim
 
+-- Everything prettier handles in this stack. `prettierd` is the daemon (fast,
+-- installed via mason); `prettier` is the fallback when it isn't around.
+local prettier = { "prettierd", "prettier" }
+
 return {
   "stevearc/conform.nvim",
   lazy = false,
@@ -7,7 +11,7 @@ return {
     {
       "<leader>f",
       function()
-        require("conform").format({ async = true, lsp_fallback = true })
+        require("conform").format({ async = true })
       end,
       mode = "",
       desc = "[F]ormat buffer",
@@ -15,28 +19,44 @@ return {
   },
   opts = {
     notify_on_error = false,
+    -- Applies to <leader>f and to format-on-save alike.
+    --   stop_after_first: run the first *available* formatter in a list, not all
+    --     of them. This replaces the old nested `{ { "a", "b" } }` syntax, which
+    --     conform now hard-errors on ("The nested {} syntax ... has been
+    --     replaced by the stop_after_first option").
+    --   lsp_format: the successor to the deprecated `lsp_fallback = true`.
+    default_format_opts = {
+      stop_after_first = true,
+      lsp_format = "fallback",
+    },
     format_on_save = function(bufnr)
       -- Toggled at runtime with <leader>uf (see the snacks.nvim spec in ui.lua)
       if vim.g.disable_autoformat then
         return
       end
-      -- Disable "format_on_save lsp_fallback" for languages that don't
-      -- have a well standardized coding style. You can add additional
-      -- languages here or re-enable it for the disabled ones.
-      local disable_filetypes = { c = true, cpp = true }
+      -- Languages without a well standardized coding style: format only if a
+      -- real formatter is configured, never via the LSP.
+      local no_lsp_format = { c = true, cpp = true }
       return {
         timeout_ms = 500,
-        lsp_fallback = not disable_filetypes[vim.bo[bufnr].filetype],
+        lsp_format = no_lsp_format[vim.bo[bufnr].filetype] and "never" or "fallback",
       }
     end,
     formatters_by_ft = {
       lua = { "stylua" },
-      -- Conform can also run multiple formatters sequentially
-      -- python = { "isort", "black" },
-      --
-      -- You can use a sub-list to tell conform to run *until* a formatter is found
-      typescript = { { "prettierd", "prettier" } },
-      typescriptreact = { { "prettierd", "prettier" } },
+      typescript = prettier,
+      typescriptreact = prettier,
+      javascript = prettier,
+      javascriptreact = prettier,
+      json = prettier,
+      jsonc = prettier,
+      yaml = prettier,
+      markdown = prettier,
+      html = prettier,
+      css = prettier,
+      scss = prettier,
+      less = prettier,
+      graphql = prettier,
     },
   },
 }

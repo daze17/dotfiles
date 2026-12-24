@@ -175,3 +175,11 @@ alias vim='nvim'
 
 
 
+export PATH="$PATH":"$HOME/.pub-cache/bin"
+
+# Turborepo standalone installer PATH: /Users/bilguun889/.local/bin
+case ":$PATH:" in
+  *:'/Users/bilguun889/.local/bin':*) ;;
+  *) PATH='/Users/bilguun889/.local/bin':"$PATH" ;;
+esac
+export PATH
